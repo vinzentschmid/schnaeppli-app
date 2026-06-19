@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SchnäppleJäger</title>
+<link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>🪑 SchnäppleJäger</h1>
+    <button class="gear" id="openConfig">⚙️ Geschmack &amp; Ort</button>
+  </header>
+  <div class="sub" id="subline">Lade Funde…</div>
+
+  <div class="bar">
+    <label><input type="checkbox" id="showHidden"> Ausgeblendete (&lt; Schwelle / verkauft) anzeigen</label>
+    <span id="hiddenInfo"></span>
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <div class="foot">
+    Bewerte jeden Fund von 1–10. Alles unter deiner Schwelle (Standard 7) verschwindet
+    automatisch aus dem Bericht und fließt als „gefällt nicht" ins Geschmacksprofil.
+    7+ bleibt sichtbar und schärft die Treffer.
+  </div>
+</div>
+
+<!-- Konfig-Modal -->
+<div class="modal" id="configModal">
+  <div class="panel">
+    <h2>Geschmack &amp; Ort konfigurieren</h2>
+    <p class="hint">Diese Angaben steuern, wonach der Agent sucht und wie er bewertet.
+      Mehrfachwerte mit Komma trennen.</p>
+
+    <div class="field">
+      <label>Profilname</label>
+      <input id="c_name" placeholder="Mein Profil">
+    </div>
+
+    <div class="row">
+      <div class="field"><label>Land</label><input id="c_country" placeholder="Österreich"></div>
+      <div class="field"><label>Region / Bundesland</label><input id="c_region" placeholder="Vorarlberg"></div>
+    </div>
+    <div class="row">
+      <div class="field"><label>Ort</label><input id="c_city" placeholder="Dornbirn"></div>
+      <div class="field"><label>PLZ</label><input id="c_plz" placeholder="6850"></div>
+      <div class="field"><label>Umkreis (km)</label><input id="c_radius" type="number" placeholder="100"></div>
+    </div>
+
+    <div class="field"><label>Stile</label><input id="c_styles" placeholder="Midcentury, Bauhaus, Japandi"></div>
+    <div class="field"><label>Materialien</label><input id="c_materials" placeholder="Teak, Eiche hell, Leder, Chrom"></div>
+    <div class="field"><label>Lieblingsfarben</label><input id="c_colors" placeholder="Braun, Royal Blue, Petrol"></div>
+    <div class="field"><label>Lieblings-Designer / Marken</label><input id="c_designers" placeholder="Vitra, Eames, USM Haller, Thonet"></div>
+    <div class="field"><label>Vermeiden</label><input id="c_avoid" placeholder="Hochglanz-Weiß, Pressspan"></div>
+
+    <div class="row">
+      <div class="field"><label>Mind. Ersparnis (%)</label><input id="c_savings" type="number" placeholder="60"></div>
+      <div class="field"><label>Max. Preis (€, leer = egal)</label><input id="c_maxprice" type="number" placeholder=""></div>
+      <div class="field"><label>Bewertungs-Schwelle (1–10)</label><input id="c_threshold" type="number" placeholder="7"></div>
+    </div>
+
+    <div class="actions">
+      <button class="save" id="saveConfig">Speichern</button>
+      <button class="cancel" id="closeConfig">Abbrechen</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,14 @@
+{
+  "title": "Titel des Inserats",
+  "link": "https://www.willhaben.at/iad/kaufen-und-verkaufen/d/.../123456789/",
+  "price": "150 €",
+  "market_price": "~280 €",
+  "savings_pct": 46,
+  "location": "Innsbruck (Tirol)",
+  "designer": "Vitra / Eames (falls erkannt, sonst weglassen)",
+  "style_fit": 4,
+  "score": 60,
+  "reason": "Ein Satz, warum der Fund relevant ist.",
+  "image_url": "https://cache.willhaben.at/mmo/.../bild.jpg",
+  "source": "willhaben"
+}

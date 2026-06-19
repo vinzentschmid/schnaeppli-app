@@ -1,0 +1,39 @@
+services:
+  db:
+    image: postgres:16-alpine
+    container_name: schnaeppli-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-schnaeppli}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-schnaeppli}
+      POSTGRES_DB: ${POSTGRES_DB:-schnaeppli}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-schnaeppli}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+    # Port nur lokal exponiert, falls du die DB direkt anschauen willst:
+    ports:
+      - "5433:5432"
+
+  web:
+    build: ./backend
+    container_name: schnaeppli-web
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      DATABASE_URL: postgresql+psycopg2://${POSTGRES_USER:-schnaeppli}:${POSTGRES_PASSWORD:-schnaeppli}@db:5432/${POSTGRES_DB:-schnaeppli}
+      RATING_THRESHOLD: ${RATING_THRESHOLD:-7}
+    volumes:
+      # Geteilter Ordner: der SchnäppleJäger-Agent legt hier Funde ab (inbox)
+      # und liest hier Profil + Bewertungen (exports).
+      - ./data:/app/data
+    ports:
+      - "8000:8000"
+
+volumes:
+  db_data:

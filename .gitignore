@@ -1,0 +1,23 @@
+# Env / Secrets
+.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Lokale DB / SQLite-Testdaten
+*.db
+*.sqlite3
+
+# Agent-Laufzeitdaten (Funde-Inbox & Exporte werden zur Laufzeit erzeugt)
+data/inbox/*.json
+data/inbox/processed/
+data/exports/*.json
+# ...aber die Demo-Funde fürs erste Ausprobieren bleiben im Repo:
+!data/inbox/seed-*.json
+
+# OS
+.DS_Store
